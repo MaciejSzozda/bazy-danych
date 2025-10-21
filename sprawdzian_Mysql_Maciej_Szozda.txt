@@ -1,0 +1,20 @@
+//1
+SELECT imie, nazwisko FROM czytelnik WHERE email NOT LIKE '%.COM';
+//2
+SELECT * FROM rezerwacja WHERE MONTH(datazamow) != 3;  
+//3
+SELECT DISTINCT(e.rokwydania) FROM dzielo d JOIN egzemplarz e ON d.idd = e.d_id WHERE d.autor LIKE '%Feynman%';
+//4
+SELECT * FROM czytelnik c JOIN rezerwacja r ON r.c_id = c.idc WHERE DATA(r.datawypoz) - DATA(r.datazamow) > 30;
+//5
+SELECT rokwydania FROM egzemplarz WHERE egzemplarz.ide NOT IN (SELECT DISTINCT e_id FROM rezerwacja); 
+//6
+SELECT COUNT(*) FROM egzemplarz e JOIN rezerwacja r ON e.ide = r.e_id JOIN dzielo d ON e.d_id = d.idd WHERE DAYOFWEEK(r.datazwrot) = 5 AND d.rokpowstania>1930;  
+//7
+SELECT COUNT(c.idc) FROM czytelnik c JOIN rezerwacja r ON c.idc = r.c_id WHERE c.adres LIKE '%Oleśnica' AND r.datawypoz IS NULL; 
+//8
+
+//9
+//10
+SELECT e.* FROM czytelnik c JOIN rezerwacja r ON r.c_id = c.idc JOIN egzemplarz e ON r.e_id = e.ide WHERE c.adres LIKE '%Wołów' OR '%Oleśnica';
+

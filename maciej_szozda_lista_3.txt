@@ -1,0 +1,146 @@
+--1
+SELECT 
+	SUM(cena * ilosc) AS 'Wartość towaru' 
+FROM produkty;
+
+--2
+SELECT GROUP_CONCAT(nazwa ORDER BY nazwa ASC SEPARATOR ', ') AS 'nazwy klientów' 
+FROM klienci;
+
+--3
+SELECT 
+	DATEDIFF(MAX(z.data), MIN(z.data)) AS 'różnica dni',
+	COUNT(DISTINCT p.nazwa) AS 'ilość różnych produktów',
+	COUNT(p.nazwa) AS 'ilość produktów' 
+FROM detal_zamow d 
+JOIN zamow z ON d.z_id = idz 
+JOIN produkty p ON p.idp = d.p_id 
+WHERE p.nazwa LIKE '%Samsung%';
+
+--4
+SELECT 
+	DAYNAME(data) AS 'dni_tygodnia', 
+	COUNT(*) AS 'ilosc_zamowien' 
+FROM zamow 
+GROUP BY DAYNAME(data) ORDER BY ilosc_zamowien;
+
+--5
+SELECT 
+	YEAR(data) AS rok,
+ 	MONTHNAME(data) AS miesiąc,COUNT(*) AS 'ilość zamówień' 
+FROM zamow 
+GROUP BY YEAR(data), MONTHNAME(data);
+
+--6
+SELECT 
+	CEIL(cena / 1000) * 1000 AS kategoria_produktu, 
+	JSON_ARRAYAGG(nazwa) AS Produkty 
+FROM produkty 
+GROUP BY kategoria_produktu;
+
+--7
+SELECT 
+	p.nazwa zamawiane_produkty_ponad_ceną_7000 
+FROM produkty p 
+JOIN detal_zamow d ON p.idp = d.p_id 
+GROUP BY p.nazwa 
+HAVING SUM(p.cena * d.sztuk) > 7000;
+
+--8
+SELECT k.nazwa AS nazwa_klienta 
+FROM klienci k 
+JOIN zamow z ON z.k_id = k.idk 
+JOIN detal_zamow d ON z.idz = d.z_id 
+JOIN produkty p ON p.idp = d.p_id WHERE p.cena > 1800 
+GROUP BY k.idk HAVING SUM(d.sztuk) > 1;
+
+--9
+SELECT 
+	p.nazwa AS nazwa_produktu, 
+	COALESCE(AVG(d.sztuk),0 ) AS srednia_zamawialnosc 
+FROM produkty p 
+JOIN detal_zamow d ON p.idp = d.p_id 
+JOIN zamow z ON d.z_id = z.idz 
+GROUP BY p.nazwa 
+HAVING MAX(CASE WHEN DAYOFWEEK(data) = 6 THEN 1 ELSE 0 END) OR COUNT(z.data) = 0;
+
+--10
+SELECT 
+	k.nazwa,
+	COUNT(*) AS liczba_zamowien
+FROM klienci k 
+JOIN zamow z ON k.idk = z.k_id 
+JOIN detal_zamow d ON z.idz = d.z_id 
+GROUP BY k.nazwa;
+
+--11
+SELECT p.nazwa, SUM(d.sztuk) AS liczba_zamowionych_produktow 
+FROM produkty p 
+JOIN detal_zamow d ON
+p.idp = d.p_id 
+GROUP BY p.nazwa;
+
+--12
+SELECT k.miasto, COUNT(*) AS liczba_zamowien 
+FROM klienci k 
+JOIN zamow z ON k.idk = z.k_id 
+JOIN detal_zamow d ON z.idz = d.z_id 
+GROUP BY k.miasto;
+
+--13
+SELECT k.nazwa, k.miasto, SUM(d.sztuk) AS ilosc_produktow 
+FROM klienci k 
+JOIN zamow zON k.idk = z.k_id 
+JOIN detal_zamow d ON d.z_id = z.idz 
+GROUP BY k.nazwa, k.miasto;
+
+--14
+SELECT z.data, p.cena*d.sztuk AS calkowita_wartosc 
+FROM zamow z 
+JOIN detal_zamow d ON d.z_id = z.idz 
+JOIN produkty p ON p.idp = d.p_id;
+
+--15
+SELECT k.nazwa, COUNT(DISTINCT d.p_id) AS liczba_roznych_produktow 
+FROM klienci k 
+JOIN zamow z ON k.idk = z.k_id 
+JOIN detal_zamow d ON d.z_id = z.idz 
+JOIN produkty p ON p.idp = d.p_id 
+WHERE p.cena > 1500 
+GROUP BY k.nazwa;
+
+--16
+SELECT p.nazwa AS produkty, COUNT(DISTINCT k.nazwa) AS liczba_klientow 
+FROM produkty p 
+JOIN detal_zamow d ON d.p_id = p.idp 
+JOIN zamow z ON z.idz = d.z_id 
+JOIN klienci k ON k.idk = z.k_id 
+GROUP BY p.nazwa;
+
+--17
+SELECT z1.* FROM zamow z1 
+LEFT JOIN zamow z2 ON z2.data > z1.data 
+GROUP BY z1.idz 
+HAVING COUNT(z2.idz) < 3 
+ORDER BY z1.data DESC;
+
+--18
+SELECT NULL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

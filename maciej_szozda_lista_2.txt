@@ -1,0 +1,58 @@
+-- zadanie 1
+SELECT * FROM klienci, zamow;
+
+-- zadanie 2
+SELECT zamow.*,detal_zamow.sztuk FROM zamow JOIN detal_zamow ON z_id = zamow.idz;
+
+-- zadanie 3
+SELECT produkty.nazwa, detal_zamow.sztuk FROM detal_zamow JOIN produkty ON idp = p_id;
+
+-- niezasadne jest użycie DISTINCT ponieważ pominiemy zamowienia co skutkowałało by ich brak realizacji 
+
+--zadanie 4
+SELECT detal_zamow.* , produkty.cena FROM detal_zamow JOIN produkty ON idp = p_id ORDER BY produkty.cena;
+
+--zadanie 5
+SELECT produkty.nazwa, detal_zamow.sztuk FROM detal_zamow JOIN zamow ON idz = detal_zamow.z_id JOIN produkty ON idp = detal_zamow.p_id WHERE TIME(zamow.data) > '12:00:00';
+
+--ZADANIE 6
+SELECT MONTHNAME(z.data) AS 'miesiące zamówień spoza wrocławia' FROM zamow z JOIN klienci k ON z.k_id = k.idk WHERE k.miasto != 'Wrocław';
+
+--zadanie 7
+SELECT p.cena FROM detal_zamow d JOIN produkty p ON p.idp = d.p_id JOIN zamow z ON z.idz = z_id WHERE DAYOFWEEK(z.data) = 6;
+
+--zadanie 8
+SELECT k.nazwa FROM detal_zamow d JOIN zamow z ON z.idz = d.z_id JOIN klienci k ON k.idk = z.k_id WHERE d.sztuk > 4 ORDER BY k.miasto;
+
+--zadanie 9
+SELECT k.adres FROM detal_zamow d JOIN zamow z ON z.idz = d.z_id JOIN klienci k ON k.idk = z.k_id JOIN produkty p ON p.idp = d.p_id WHERE p.nazwa LIKE '%laptop%' ORDER BY REVERSE(k.nazwa);
+
+--zadanie 10
+SELECT p.nazwa FROM detal_zamow d JOIN zamow z ON z.idz = d.z_id JOIN klienci k ON k.idk = z.k_id JOIN produkty p ON p.idp = d.p_id WHERE k.telefon LIKE '%4%' ORDER BY p.cena;
+
+--zadanie 11
+
+--zadanie 12
+SELECT k.nazwa, DATE(z.data) FROM detal_zamow d JOIN zamow z ON z.idz = d.z_id JOIN klienci k ON k.idk = z.k_id ORDER BY DATE(z.data);
+
+--zadanie 13
+SELECT p.nazwa, k.miasto FROM detal_zamow d JOIN zamow z ON z.idz = d.z_id JOIN klienci k ON k.idk = z.k_id JOIN produkty p ON p.idp = d.p_id;
+
+--zadanie 14
+SELECT p.nazwa FROM produkty p LEFT JOIN detal_zamow d ON p.idp = d.p_id WHERE p_id IS NULL;
+
+--zadanie 15
+SELECT k.nazwa FROM klienci k LEFT JOIN zamow z ON z.k_id= k.idk LEFT JOIN detal_zamow d ON d.z_id = z.idz WHERE d.z_id IS NULL;
+
+--zadanie 16
+SELECT k.nazwa FROM klienci k LEFT JOIN zamow z ON z.k_id= k.idk LEFT JOIN detal_zamow d ON d.z_id = z.idz WHERE d.z_id != z.idz;
+
+--zadanie 17
+SELECT d.* FROM detal_zamow d JOIN (SELECT idp FROM produkty WHERE ILOSC = (SELECT MAX(ilosc) FROM produkty)) AS max ON d.p_id = max.idp;
+
+--brakuje możliwość utorzenia nowej tabeli 
+
+
+
+
+
